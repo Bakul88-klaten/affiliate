@@ -75,7 +75,12 @@ body::after {
   to   { /* inherits inline width */ }
 }
 
-/* Scrollbar */
+/* Hover rules (replacing JS onMouseEnter for SSR compatibility) */
+.hover-gold-border:hover { border-color: var(--gold) !important; }
+.cat-btn:hover { background: var(--surface2) !important; }
+.review-card:hover { border-color: var(--border-strong) !important; }
+.footer-link:hover { color: var(--gold) !important; }
+
 ::-webkit-scrollbar { width: 6px; }
 ::-webkit-scrollbar-track { background: var(--bg); }
 ::-webkit-scrollbar-thumb { background: var(--gold-dim); border-radius: 3px; }

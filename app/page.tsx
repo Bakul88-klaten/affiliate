@@ -1,3 +1,4 @@
+"use client";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ProductCard from "@/components/ProductCard";
@@ -94,13 +95,11 @@ export default function HomePage() {
             </a>
             <a
               href="#review"
-              className="px-7 py-3.5 font-semibold text-sm transition-all duration-200"
+              className="px-7 py-3.5 font-semibold text-sm transition-all duration-200 hover-gold-border"
               style={{
                 border: "1px solid var(--border-strong)",
                 color: "var(--text)",
               }}
-              onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.borderColor = "var(--gold)")}
-              onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.borderColor = "var(--border-strong)")}
             >
               Baca Review
             </a>
@@ -150,10 +149,8 @@ export default function HomePage() {
             {CATEGORIES.map((cat) => (
               <button
                 key={cat.name}
-                className="flex flex-col items-center py-6 px-4 gap-2 transition-colors duration-200 group"
+                className="cat-btn flex flex-col items-center py-6 px-4 gap-2 transition-colors duration-200 group"
                 style={{ background: "var(--surface)" }}
-                onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.background = "var(--surface2)")}
-                onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.background = "var(--surface)")}
               >
                 <span className="text-3xl group-hover:animate-float">{cat.icon}</span>
                 <span className="text-xs font-semibold" style={{ color: "var(--text)" }}>{cat.name}</span>
@@ -224,10 +221,8 @@ export default function HomePage() {
               <Link
                 key={p.id}
                 href={`/review/${p.slug}`}
-                className="group flex gap-5 p-5 transition-all duration-200"
+                className="review-card group flex gap-5 p-5 transition-all duration-200"
                 style={{ background: "var(--surface)", border: "1px solid var(--border)" }}
-                onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.borderColor = "var(--border-strong)")}
-                onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.borderColor = "var(--border)")}
               >
                 <div
                   className="flex-shrink-0 w-20 h-20 flex items-center justify-center text-4xl"

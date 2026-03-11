@@ -21,10 +21,8 @@ export default function Footer() {
             <Link
               key={item}
               href="#"
-              className="text-xs transition-colors"
+              className="text-xs transition-colors footer-link"
               style={{ color: "var(--text-dim)" }}
-              onMouseEnter={(e) => ((e.target as HTMLElement).style.color = "var(--gold)")}
-              onMouseLeave={(e) => ((e.target as HTMLElement).style.color = "var(--text-dim)")}
             >
               {item}
             </Link>
