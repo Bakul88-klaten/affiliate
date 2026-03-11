@@ -1,0 +1,107 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500;1,700&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Dark Gold Palette */
+  --bg:        #0c0a08;
+  --surface:   #141210;
+  --surface2:  #1c1914;
+  --surface3:  #252018;
+  --gold:      #d4a843;
+  --gold-light:#e8c470;
+  --gold-dim:  #8a6820;
+  --text:      #f0ead8;
+  --text-muted:#8a8070;
+  --text-dim:  #5a5248;
+  --border:    rgba(212,168,67,0.12);
+  --border-strong: rgba(212,168,67,0.28);
+  --shopee:    #ee4d2d;
+  --tokped:    #42b549;
+  --green:     #6db87a;
+  --red:       #e06060;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-outfit), 'Outfit', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle gold grain overlay */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* Typography */
+.font-display { font-family: var(--font-playfair), 'Playfair Display', Georgia, serif; }
+.font-mono    { font-family: var(--font-jetbrains), 'JetBrains Mono', monospace; }
+
+/* Gold shimmer text */
+.text-gold-shimmer {
+  background: linear-gradient(90deg, var(--gold-dim), var(--gold-light), var(--gold), var(--gold-light), var(--gold-dim));
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 4s linear infinite;
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+
+/* Score bar animation */
+.score-bar-fill {
+  animation: barGrow 1.2s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+@keyframes barGrow {
+  from { width: 0% !important; }
+  to   { /* inherits inline width */ }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--gold-dim); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+
+/* Selection */
+::selection { background: rgba(212,168,67,0.25); color: var(--gold-light); }
+
+/* Utility classes */
+@layer utilities {
+  .bg-surface  { background-color: var(--surface); }
+  .bg-surface2 { background-color: var(--surface2); }
+  .bg-surface3 { background-color: var(--surface3); }
+
+  .text-gold       { color: var(--gold); }
+  .text-gold-light { color: var(--gold-light); }
+  .text-gold-dim   { color: var(--gold-dim); }
+  .text-body       { color: var(--text); }
+  .text-muted      { color: var(--text-muted); }
+  .text-dim        { color: var(--text-dim); }
+
+  .border-gold     { border-color: var(--border); }
+  .border-gold-strong { border-color: var(--border-strong); }
+
+  .gold-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold-dim), transparent);
+  }
+}
